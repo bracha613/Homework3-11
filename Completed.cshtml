@@ -1,0 +1,29 @@
+﻿@using Homework_3_11.Models
+@model CompletedViewModel
+
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+        <div class="card border-secondary shadow-lg bg-dark bg-gradient">
+            <div class="card-header bg-transparent border-secondary p-4">
+                <h1 class="h3 text-light fw-semibold mb-1">Completed Tasks</h1>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    @foreach (ToDoItem item in Model.CompletedItems)
+                    {
+                        <div class="list-group-item bg-transparent border-secondary px-4 py-3">
+                            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <span class="text-light fw-semibold fs-5">@item.Title</span>
+                                <span class="badge bg-secondary">@item.CategoryName</span>
+                            </div>
+                            <span class="text-success small">Completed: @item.CompletedDate.Value.ToShortDateString()</span>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

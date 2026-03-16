@@ -1,0 +1,59 @@
+﻿@using Homework_3_11.Models
+@model ActiveItemsViewModel
+@{
+	ViewData["Title"] = "Home Page";
+}
+
+
+
+<div class="row justify-content-center">
+	<div class="col-12 col-xl-10">
+		<div class="card border-secondary shadow-lg bg-dark bg-gradient">
+			<div class="card-header bg-transparent border-secondary p-4">
+				<div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+					<div>
+						<h1 class="h3 text-light fw-semibold mb-1">Active Tasks</h1>
+					</div>
+					<a href="/home/newitem" class="btn btn-info text-dark fw-semibold px-4">Create Task</a>
+				</div>
+			</div>
+
+			<div class="card-body p-0">
+				<div class="list-group list-group-flush">
+					@foreach (ToDoItem item in Model.ActiveItems)
+					{
+						<div class="list-group-item bg-transparent border-secondary px-4 py-3">
+							<div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+								<div>
+									<div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+										<span class="text-light fw-semibold fs-5">@item.Title</span>
+										<span class="badge bg-secondary">@item.CategoryName</span>
+									
+									@if (item.DueDate < DateTime.Now)
+									{
+										<span class="badge bg-danger text-white">Overdue</span>
+										<div class="small text-warning">
+											Due: @item.DueDate.ToShortDateString()
+										</div>
+									}
+									else
+									{
+										<div class="small text-secondary">
+											Due: @item.DueDate.ToShortDateString()
+										</div>
+									}
+									</div>
+								</div>
+
+								<form method="post" action="/home/markascompleted" class="m-0">
+									<input name="id" value="@item.Id" type="hidden">
+									<button class="btn btn-outline-info fw-semibold">Mark Completed</button>
+								</form>
+							</div>
+						</div>
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
